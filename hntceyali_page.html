@@ -6,20 +6,13 @@
     <title>新浇筑混凝土侧压力计算</title>
 	<link rel="stylesheet" href="./css/first_styles.css">
 	<!-- 引入 MathJax -->
-	<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
+    <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 	<div class="header">
-		<nav>
-			<a href="index.html">首页</a>
-			<a href="zuhetable_page.html">模板支架施工荷载组合计算小程序</a>
-			<a href="jubushouya_page.html">支架立柱下混凝土构件局部受压承载力计算</a>
-			<a href="fenghezai_page.html">模板支架风荷载计算</a>
-			<a href="about.html">关于作者</a>
-			<!-- 可以添加更多导航项 -->
-		</nav>
+		<nav id="site-nav"></nav>
 	</div>
 	<div class="container">		
 		<div class="left-section">
@@ -58,7 +51,7 @@
 				<label for="t0">新浇筑混凝土的初凝时间(t<sub>0</sub>,h):</label>
 				<input type="number" id="t0" required step="any">
 				
-				<label for="tanluod">混凝土入模时坍落度 (T<sub>ld</sub>，mm):</label>
+				<label for="tanluodu">混凝土入模时坍落度 (T<sub>ld</sub>，mm):</label>
 				<input type="number" id="tanluodu" required step="any">
 				
 				<label for="wendu">混凝土入模时温度 (T<sub>wd</sub>，℃):</label>
@@ -67,10 +60,10 @@
 				<label for="beta">混凝土坍落度影响修正系数 (β):</label>
 				<input type="number" id="beta" required step="any">	
 				
-				<label for="suduv">混凝土浇筑速度 (V, m/h):</label>
+				<label for="jiaozhu_v">混凝土浇筑速度 (V, m/h):</label>
 				<input type="number" id="jiaozhu_v" required step="any">
 
-				<label for="gaoduh">混凝土侧压力计算位置处至新浇筑混凝土顶面的总高度 (H, m):</label>
+				<label for="jiaozhu_h">混凝土侧压力计算位置处至新浇筑混凝土顶面的总高度 (H, m):</label>
 				<input type="number" id="jiaozhu_h" required step="any">
 				
 				<button type="submit">计算</button>
@@ -130,12 +123,13 @@
 			document.getElementById('F2-result').textContent = Fk.toFixed(3);
 			document.getElementById('result_F2').style.display = 'block';
 		}
-		  h=Fk/gammac
+		  const h = Fk / gammac;
 		  document.getElementById('h-result').textContent = h.toFixed(3);
 		  document.getElementById('result_h').style.display = 'block';
 			
 	});
 </script>
+  <script src="./js/site-common.js"></script>
 </body>
 </html>
 

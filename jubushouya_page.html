@@ -6,20 +6,13 @@
     <title>混凝土构件局部受压承载力计算</title>
 	<link rel="stylesheet" href="./css/first_styles.css">
 	<!-- 引入 MathJax -->
-	<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
+    <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 	<div class="header">
-		<nav>
-			<a href="index.html">首页</a>
-			<a href="zuhetable_page.html">模板支架施工荷载组合计算小程序</a>		
-			<a href="hntceyali_page.html">新浇筑混凝土侧压力计算</a>
-			<a href="fenghezai_page.html">模板支架风荷载计算</a>
-			<a href="about.html">关于作者</a>
-			<!-- 可以添加更多导航项 -->
-	    </nav>
+		<nav id="site-nav"></nav>
 	</div>
 	<div class="container">		
 		<div class="left-section">
@@ -48,19 +41,19 @@
 				<label for="fc">混凝土轴心抗压强度设计值 (f<sub>c</sub>, MPa):</label>
 				<input type="number" id="fc" required step="any">
 				
-				<label for="βc">混凝土强度影响系数 (βc),当混凝土强度等级不超过C50时，取1.0；C80时取0.8；在两者之间时取内插值:</label>
+				<label for="xishu1">混凝土强度影响系数 (βc),当混凝土强度等级不超过C50时，取1.0；C80时取0.8；在两者之间时取内插值:</label>
 				<input type="number" id="xishu1" required step="any">
 				
-				<label for="Al">混凝土局部受压面积 (A<sub>l</sub>，mm<sup>2</sup>):</label>
+				<label for="areaAl">混凝土局部受压面积 (A<sub>l</sub>，mm<sup>2</sup>):</label>
 				<input type="number" id="areaAl" required step="any">	
 				
-				<label for="a">支撑架立柱截面长度 (a, mm):</label>
+				<label for="zhizhu_a">支撑架立柱截面长度 (a, mm):</label>
 				<input type="number" id="zhizhu_a" required step="any">
 
-				<label for="b">支撑架立柱截面宽度 (b, mm):</label>
+				<label for="zhizhu_b">支撑架立柱截面宽度 (b, mm):</label>
 				<input type="number" id="zhizhu_b" required step="any">		
 				
-				<label for="Aln">混凝土局部受压净面积 (A<sub>ln</sub>，mm<sup>2</sup>):</label>
+				<label for="areaAln">混凝土局部受压净面积 (A<sub>ln</sub>，mm<sup>2</sup>):</label>
 				<input type="number" id="areaAln" required step="any">
 				
 				<label for="option">选择受压区位置:</label>
@@ -136,6 +129,7 @@
 		document.getElementById('result_Fl').style.display = 'block';
 	});
 </script>
+  <script src="./js/site-common.js"></script>
 </body>
 </html>
 

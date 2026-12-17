@@ -5,12 +5,6 @@ function linearInterpolation(x0, y0, x1, y1, x) {
     }
     return y0 + ((x - x0) * (y1 - y0)) / (x1 - x0);
 }
-// 线性内插-双向内插
-function doubleinterpolate(){
-		//双内插法计算
-		
-		
-	}
 // 计算 μz 值
 function interpolate() {
 		//读取模板支架高度
@@ -53,7 +47,7 @@ function interpolate() {
 					muz = linearInterpolation(100, 2.23, 150, 2.46, zhijiaheight);					
 				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
 					muz = linearInterpolation(150, 2.46, 200, 2.64, zhijiaheight);					
-				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
+				}else if(zhijiaheight > 200 && zhijiaheight <= 250){
 					muz = linearInterpolation(200, 2.64, 250, 2.78, zhijiaheight);					
 				}else if(zhijiaheight > 250 && zhijiaheight <= 300){
 					muz = linearInterpolation(250, 2.78, 300, 2.91, zhijiaheight);					
@@ -92,7 +86,7 @@ function interpolate() {
 					muz = linearInterpolation(100, 2.00, 150, 2.25, zhijiaheight);					
 				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
 					muz = linearInterpolation(150, 2.25, 200, 2.46, zhijiaheight);					
-				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
+				}else if(zhijiaheight > 200 && zhijiaheight <= 250){
 					muz = linearInterpolation(200, 2.46, 250, 2.63, zhijiaheight);					
 				}else if(zhijiaheight > 250 && zhijiaheight <= 300){
 					muz = linearInterpolation(250, 2.63, 300, 2.77, zhijiaheight);					
@@ -129,7 +123,7 @@ function interpolate() {
 					muz = linearInterpolation(100, 1.50, 150, 1.79, zhijiaheight);					
 				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
 					muz = linearInterpolation(150, 1.79, 200, 2.03, zhijiaheight);					
-				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
+				}else if(zhijiaheight > 200 && zhijiaheight <= 250){
 					muz = linearInterpolation(200, 2.03, 250, 2.24, zhijiaheight);					
 				}else if(zhijiaheight > 250 && zhijiaheight <= 300){
 					muz = linearInterpolation(250, 2.24, 300, 2.43, zhijiaheight);					
@@ -166,7 +160,7 @@ function interpolate() {
 					muz = linearInterpolation(100, 1.04, 150, 1.33, zhijiaheight);					
 				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
 					muz = linearInterpolation(150, 1.33, 200, 1.58, zhijiaheight);					
-				}else if(zhijiaheight > 150 && zhijiaheight <= 200){
+				}else if(zhijiaheight > 200 && zhijiaheight <= 250){
 					muz = linearInterpolation(200, 1.58, 250, 1.81, zhijiaheight);					
 				}else if(zhijiaheight > 250 && zhijiaheight <= 300){
 					muz = linearInterpolation(250, 1.81, 300, 2.02, zhijiaheight);					
@@ -224,25 +218,6 @@ function bilinearInterpolation(x0, y0, x1, y1, z00, z10, z01, z11, x, y) {
     return (1 - t) * (1 - s) * z00 + t * (1 - s) * z10 + (1 - t) * s * z01 + t * s * z11;
 }
 
-function calculateBilinearInterpolation() {
-    const x0 = parseFloat(document.getElementById('x0').value);
-    const y0 = parseFloat(document.getElementById('y0').value);
-    const x1 = parseFloat(document.getElementById('x1').value);
-    const y1 = parseFloat(document.getElementById('y1').value);
-    const z00 = parseFloat(document.getElementById('z00').value);
-    const z10 = parseFloat(document.getElementById('z10').value);
-    const z01 = parseFloat(document.getElementById('z01').value);
-    const z11 = parseFloat(document.getElementById('z11').value);
-    const x = parseFloat(document.getElementById('x').value);
-    const y = parseFloat(document.getElementById('y').value);
-
-    try {
-        const interpolatedValue = bilinearInterpolation(x0, y0, x1, y1, z00, z10, z01, z11, x, y);
-        document.getElementById('result').textContent = `The interpolated value at ( $ {x}, $ {y}) is  $ {interpolatedValue}`;
-    } catch (error) {
-        document.getElementById('result').textContent = error.message;
-    }
-}
 // 打开子窗口函数
 function CalcWindowtobetaZ() {
       // 打开子窗口（弹窗），可以指定大小
@@ -256,18 +231,4 @@ function CalcWindowtobetaZ() {
         alert('弹窗被浏览器阻止，请允许弹窗后重试。');
       }
 }
-// 判断输入为大于0数字的函数
-function isValidNumber(value) {
-	if (typeof value === 'number' && !isNaN(value) && value > 0) {
-		return true;
-	}
-	return false;
-}
-
-function ncalculateFengzhBetaz(fzyz_g, xishu_I10, result_bjfl_Bz, result_gzflR) {
-    const fengzh_betaz = 1.0 + 2.0 * fzyz_g * xishu_I10 * result_bjfl_Bz * Math.sqrt(1.0 + Math.pow(result_gzflR, 2));
-    return fengzh_betaz;
-}
-
-
 
