@@ -6,19 +6,12 @@
     <title>模板支架风荷载计算</title>
 	<link rel="stylesheet" href="./css/first_styles.css">
 	<!-- 引入 MathJax -->
-	<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
 	<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 	<div class="header">
-		<nav>
-			<a href="index.html">首页</a>
-			<a href="zuhetable_page.html">模板支架施工荷载组合计算小程序</a>		
-			<a href="jubushouya_page.html">支架立柱下混凝土构件局部受压承载力计算</a>
-			<a href="hntceyali_page.html">新浇筑混凝土侧压力计算</a>				
-			<a href="about.html">关于作者</a>
-			<!-- 可以添加更多导航项 -->
-		</nav>
+		<nav id="site-nav"></nav>
 	</div>
 	<div class="container">		
 		<div class="left-section">
@@ -84,7 +77,7 @@
 					<option value="changdi_D">D:位于有密集建筑群且房屋较高的城市市区</option>
 				</select>
 			</div>		
-				<button type="calclate_betaz" onclick="interpolate()">计算基本μ<sub>z</sub></button>				
+				<button type="button" onclick="interpolate()">计算基本μ<sub>z</sub></button>				
 						
 			<div id="result_muz" class="result" style="display: none;">
 				风压高度变化系数 (μ<sub>z</sub>): <span id="muz_result"></span>
@@ -93,9 +86,9 @@
 			<div class="img-section">
 				<img src="./img/山区风压高度变化修正系数.png" alt="山区风压高度变化修正计算示意图" width ="100%">
 			</div>
-			<label for="eta_B">山区顶部B处风压高度变化修正系数 (η<sub>B</sub>):</label>
+			<label>山区顶部B处风压高度变化修正系数 (η<sub>B</sub>):</label>
 			<div class="form-group">
-				<label for="eta_B">系数k:山峰取2.2，山坡取1.4：</label>
+				<label for="xishu_k">系数k:山峰取2.2，山坡取1.4：</label>
 				<input type="number" id="xishu_k"  value = "1.4" required step="any">
 			</div>
 			<div class="form-group">
@@ -131,14 +124,14 @@
 				山区风压高度变化修正系数 (η<sub>B</sub>): <span id="etaB-result"></span>
 			</div>
 			
-			<button type="calclate_etaB" onclick="calculate_etaB()">计算η<sub>B</sub></button>
+			<button type="button" onclick="calculate_etaB()">计算η<sub>B</sub></button>
 			<h3>远海海面和海岛的风压高度变化系数修正系数</h3>
 			<label for="yuanhai_juli">建筑物或构筑物距海岸的距离（km）：</label>
 			<input type="number" id="yuanhai_juli" value = "50.0" required step="any">	
 			<div id="result_etayh" class="result" style="display: none;">
 				远海海面和海岛的风压高度变化系数修正系数 (η<sub>yh</sub>): <span id="etayh-result"></span>
 			</div>
-			<button type="calclate_etaYH" onclick="calculate_etaYH()">计算η<sub>yh</sub></button>
+			<button type="button" onclick="calculate_etaYH()">计算η<sub>yh</sub></button>
 			
 			<h2>三、风振系数计算</h2>
 			<h3>顺风向风振系数计算</h3>
@@ -147,7 +140,7 @@
 				顺风向风振系数 (β<sub>zsf</sub>): <span id="SFbetaZ-result"></span>
 			</div>
 
-			<button type="calclate_betaZ" onclick="CalcWindowtobetaZ()">计算β<sub>z</sub></button>					
+			<button type="button" onclick="CalcWindowtobetaZ()">计算β<sub>z</sub></button>					
 		</div>
 		
 		<div class="right-section">
@@ -214,13 +207,13 @@
 				桁架整体体型系数- (μ<sub>stw</sub>): <span id="zhengtixishu_result"></span>
 			</div>			
 			<h3>5、计算桁架的体型系数</h3>						
-			<button type="calclate_danpintixingxishu" onclick="calculate_dangfengxishu()">计算整体桁架的体型系数μ<sub>stw</sub></button>
+			<button type="button" onclick="calculate_dangfengxishu()">计算整体桁架的体型系数μ<sub>stw</sub></button>
 			<h2>五、风荷载体型标准值计算</h2>
 			<h3>综合上述各步骤计算结果，计算支撑结构风荷载标准值。</h3>
 			<h4>此结果为支撑结构中非悬挂密目网的桁架部分所承受的风荷载，应用时用桁架面积乘风荷载标准值。</h4>				
 			<h4>支撑结构中的其他杆件，如钢管立柱，其风荷载体型系数另做计算。</h4>
 			
-			<button type="calc_fenghezaibiaozhunzhi" onclick="calc_fenghezaibiaozhunzhi()">计算风荷载标准值w<sub>k</sub></button>
+			<button type="button" onclick="calc_fenghezaibiaozhunzhi()">计算风荷载标准值w<sub>k</sub></button>
 			
 			<div id="result_fhzbiaozhunzhi" class="result" style="display: none;">
 				桁架结构风荷载标准值 (w<sub>k</sub>): <span id="fhzbiaozhunzhi-result"></span>kN/m<sup>2</sup>
@@ -301,6 +294,11 @@
 		let ustw;
 		ust = 1.3 * dangfengxishu;
 		bizhi = pinjianju / shuiping_jianju;
+		// 规范表格适用范围：挡风系数 ≤ 0.4 且榀间距比 ≤ 2.0，超出时不给出结果
+		if (dangfengxishu > 0.4 || bizhi > 2.0) {
+			alert('挡风系数或榀间距比超出规范表格适用范围（φ≤0.4、b/h≤2.0），请检查输入参数。');
+			return;
+		}
 		// bilinearInterpolation(x0, y0, x1, y1, z00, z10, z01, z11, x, y)
 		if (bizhi <= 1.0){
 			if (dangfengxishu <= 0.1){
@@ -324,7 +322,8 @@
 			}			
 			
 		}		
-		ustw = ust * (1.0 - eta**pinshu) / (1.0 - eta)
+		// eta=1 时原式为 0/0，按等比数列极限取 pinshu
+		ustw = eta === 1 ? ust * pinshu : ust * (1.0 - eta**pinshu) / (1.0 - eta);
 		document.getElementById('danpintixingxishu_result').textContent = ust.toFixed(3);		
 		document.getElementById('zhengtixishu_result').textContent = ustw.toFixed(3);	
 	}
@@ -353,6 +352,7 @@
 	
 </script>
 	<script src="./js/customfun.js"></script>
+  <script src="./js/site-common.js"></script>
 </body>
 </html>
 

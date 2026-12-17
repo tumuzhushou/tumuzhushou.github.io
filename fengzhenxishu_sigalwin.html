@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <title>风振系数计算窗口</title>
   <!-- 引入 MathJax -->
-  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script> 
   <style>
           body {
@@ -50,6 +49,7 @@
 			  height:25px			  
 		  }
    </style>  
+    <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>		
 	<div class = "contain_user">
@@ -354,31 +354,9 @@
 		  window.close();		  
 	}
 	
-    function calculateAndClose() {
-      const a = parseFloat(document.getElementById('num1').value);
-      const b = parseFloat(document.getElementById('num2').value);
 
-      if (isNaN(a) || isNaN(b)) {
-        alert('请输入有效的数字！');
-        return;
-      }
-
-      const result = a + b; // 示例：简单相加
-      alert('计算结果为：' + result);
-
-      // 【可选】将结果传回母窗口
-      if (window.opener && !window.opener.closed) {
-        // 假设母窗口有一个函数 receiveResult(result)
-        // window.opener.receiveResult(result);
-        
-        // 或者直接设置母窗口的某个元素值（需母窗口配合）
-        // 例如：window.opener.document.getElementById('result').innerText = result;
-      }
-
-      // 关闭当前子窗口，返回母窗口
-      window.close();
-    }
   </script>
   <script src="./js/customfun.js"></script>
+  <script src="./js/site-common.js"></script>
 </body>
 </html>

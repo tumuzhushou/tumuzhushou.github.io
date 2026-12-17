@@ -6,17 +6,11 @@
     <title>荷载组合交互式计算表格</title>
 	<link rel="stylesheet" href="./css/second_styles.css">
     
+    <link rel="manifest" href="./manifest.webmanifest">
 </head>
 <body>
 	<div class="navbar">
-		<nav>
-			<a href="index.html">首页</a>	    
-			<a href="jubushouya_page.html">支架立柱下混凝土构件局部受压承载力计算</a>
-			<a href="hntceyali_page.html">新浇筑混凝土侧压力计算</a>
-			<a href="fenghezai_page.html">模板支架风荷载计算</a>
-			<a href="about.html">关于作者</a>		
-			<!-- 可以添加更多导航项 -->
-	    </nav>
+		<nav id="site-nav"></nav>
 	</div>
     <header> 		
 		<h2>荷载组合交互式计算</h2>
@@ -219,9 +213,15 @@
 			localStorage.setItem('calcTableData', JSON.stringify(data));
 			alert('数据已保存！');
 		}
-		<!--读取临时存储数据
+		// 读取临时存储数据
 		function loadData() {
-			const savedData = JSON.parse(localStorage.getItem('calcTableData'));
+			let savedData;
+try {
+    savedData = JSON.parse(localStorage.getItem('calcTableData'));
+} catch (e) {
+    alert('保存的数据格式有误，无法读取！');
+    return;
+}
 			if (savedData) {
 				const rows = document.querySelectorAll('#calcTable tbody tr');
 				rows.forEach((row, index) => {
@@ -242,6 +242,7 @@
 		
 	</script>
 
+  <script src="./js/site-common.js"></script>
 	</body>
 </html>
 
