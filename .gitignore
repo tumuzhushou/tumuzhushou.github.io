@@ -20,3 +20,9 @@ desktop.ini
 # 试验页：页面没有入口、尚未成型，先不入库；整理成正式页后再单独放开
 /test_neicha.html
 /testshuang_neicha.html
+
+# 草稿页：模板支架窗口的雏形，已决定不做正式页，留本地备忘
+/motaiwin.html
+
+# 本地维护文档：仓库对齐与推送说明，只给自己看，不随站点发布
+/仓库对齐说明.md
