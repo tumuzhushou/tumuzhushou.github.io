@@ -1,5 +1,5 @@
 // 使用相对 scope 的路径，兼容 GitHub Pages 子目录部署
-const CACHE_NAME = 'tumuzhushou-cache-v2';
+const CACHE_NAME = 'tumuzhushou-cache-v3';
 const PRECACHE_URLS = [
     './',
     './index.html',
