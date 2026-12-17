@@ -1,0 +1,22 @@
+# 指出哪些文件不用上传
+
+# HBuilderX 与编辑器产物
+.hbuilderx/
+unpackage/
+*.log
+Thumbs.db
+desktop.ini
+
+# 系统与临时文件
+.DS_Store
+~$*
+*.tmp
+*.bak
+
+# 历史快照目录：只作本地留档，不进仓库（否则部署会多出两份旧站）
+/20250729/
+/20250818/
+
+# 试验页：页面没有入口、尚未成型，先不入库；整理成正式页后再单独放开
+/test_neicha.html
+/testshuang_neicha.html
