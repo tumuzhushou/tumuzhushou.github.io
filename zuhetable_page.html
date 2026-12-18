@@ -3,11 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>荷载组合交互式计算表格</title>
+    <title>模板支架施工荷载组合计算小程序</title>
 	<link rel="stylesheet" href="./css/second_styles.css">
     <link rel="stylesheet" href="./css/theme.css">
     
     <link rel="manifest" href="./manifest.webmanifest">
+
+    <style>
+        .mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+        .mode-bar .mode-label { color: var(--ink-soft); font-weight: 600; font-size: 0.9rem; }
+        .mode-bar .mode-btn { padding: 0.5rem 1rem; background: #fff; color: var(--ink-soft); border: 1px solid var(--line); box-shadow: none; }
+        .mode-bar .mode-btn:hover { background: var(--brand-soft); color: var(--brand-dark); transform: none; box-shadow: none; }
+        .mode-bar .mode-btn.active { background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff; border-color: transparent; }
+        .result-panel { transition: opacity .18s ease, filter .18s ease; }
+        .result-panel.is-disabled { opacity: 0.4; filter: grayscale(1); pointer-events: none; user-select: none; }
+        .result-panel.is-disabled h3 { color: var(--ink-muted); }
+        input.numInput:disabled { background: var(--canvas) !important; color: var(--ink-muted) !important; cursor: not-allowed; }
+        #mode-hint { margin-top: 0.25rem; }
+    </style>
 </head>
 <body>
 	<div class="navbar">
@@ -17,8 +30,12 @@
 		<h2>荷载组合交互式计算</h2>
 		<hr />
 		<h3>主要依据规范</h3>
-		<h4>依据规范【1】：GB 50009-2012 建筑结构荷载规范</h4>
-		<h4>依据规程【2】：TB 10110-2011 铁路混凝土梁支架法现浇施工技术规程</h4>
+		<h4>依据规范【1】：GB 50009-2012 建筑结构荷载规范；</h4>
+		<h4>依据规程【2】：TB 10110-2011 铁路混凝土梁支架法现浇施工技术规程；</h4>
+		<hr />
+		<h3>主要用途</h3>
+		<h4>按荷载乘分项系数、组合系数后进行代数相加仅用于线弹性分析；</h4>
+		<h4>非线性分析不能线性叠加各荷载效应，应按组合后的作用进行非线性分析；</h4>
 		<hr />
 		<h3>荷载数据</h3>
     </header>
@@ -27,12 +44,12 @@
 	<table id="calcTable">
 		<thead>
 			<tr>
-				<th>荷载名称</th>
-				<th>荷载编号</th>
-				<th>标准值</th>
-				<th>分项系数</th>
-				<th>组合系数</th>
-				<th>组合值</th>
+				<th scope="col">荷载名称</th>
+				<th scope="col">荷载编号</th>
+				<th scope="col">标准值<br><small>kN/m²</small></th>
+				<th scope="col">分项系数</th>
+				<th scope="col">组合系数</th>
+				<th scope="col">组合值<br><small>kN/m²</small></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -40,208 +57,415 @@
 			<tr>
 				<td>浇筑体自重</td>
 				<td>（1）</td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.3"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.3"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>       
 			<tr>
 				<td>模板结构自重</td>
 				<td>（2）</td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.3"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.3"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>		
 			<tr>
 				<td>施工人员、材料及机具荷载</td>
 				<td>（3）</td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 			<tr>
 				<td>振捣混凝土时产生的荷载</td>
 				<td>（4）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 			<tr>
 				<td>浇筑混凝土时产生的冲击荷载</td>
 				<td>（5）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 			<tr>
 				<td>新浇筑混凝土对侧面模板的压力</td>
 				<td>（6）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 			<tr>
 				<td>风荷载</td>
 				<td>（7）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 			<tr>
 				<td>水流荷载</td>
 				<td>（8）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 			<tr>
 				<td>船舶及漂浮物冲击荷载</td>
 				<td>（9）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>														
 			<tr>
 				<td>其他荷载</td>
 				<td>（10）</td>							
-				<td><input type="number" class="numInput" oninput="calculateRow(this)"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.5"></td>
-				<td><input type="number" class="numInput" oninput="calculateRow(this)" value="1.0"></td>
+				<td><input type="number" class="numInput" min="0" step="any"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.5"></td>
+				<td><input type="number" class="numInput" min="0" step="any" value="1.0"></td>
 				<td><span class="result">0</span></td>
 			</tr>
 		</tbody>
 	</table>
-	<header>
-		<hr />
-		<h3>计算工况</h3>		
-	</header>
-	<table id="summary-table">
+		<section class="mode-bar" aria-label="计算类型切换">
+			<span class="mode-label">计算类型：</span>
+			<button type="button" class="mode-btn active" data-mode="strength" aria-pressed="true">计算强度</button>
+			<button type="button" class="mode-btn" data-mode="stiffness" aria-pressed="false">计算刚度</button>
+			<button type="button" class="mode-btn" data-mode="stability" aria-pressed="false">计算稳定性</button>
+		</section>
+		<p class="hint" id="mode-hint"></p>
+
+		<div class="result-panel" data-panel="strength">
+			<h3>支架结构部位名称及计算类型（计算强度）</h3>
+<table id="strenth-table">
 	    <thead>
 	        <tr>
-	            <th>计算强度</th>
-				<th>组合项</th>
-	            <th>结果</th>	            
+	            <th scope="col">计算强度</th>
+				<th scope="col">组合项</th>
+	            <th scope="col">结果</th>
 	        </tr>
 	    </thead>
 	    <tbody>
 	        <tr>
-	            <td id ="name11">计算满堂式支架</td>
+	            <td id ="name11">满堂式支架</td>
 	            <td id ="name12">γ<sub>G</sub>x[（1）+（2）]+γ<sub>Q</sub>x[(3)+(4)+(5)+(10)]</td>
 	            <td><span id ="sum1">0.00</span></td>
 	        </tr>
 	        <tr>
-	            <td id ="name21">计算梁柱式支架</td>
+	            <td id ="name21">梁柱式支架</td>
 	            <td id ="name22">γ<sub>G</sub>x[（1）+（2）]+γ<sub>Q</sub>x[(3)+(7)+(8)+(10)]</td>
 	            <td><span id ="sum2">0.00</span></td>
 	        </tr>
 	        <tr>
-	            <td id ="name31">计算底模板、模板下纵横梁</td>
+	            <td id ="name31">底模板、模板下纵横梁</td>
 	            <td id ="name32">γ<sub>G</sub>x[（1）+（2）]+γ<sub>Q</sub>x[(3)+(4)+(5)+(10)]</td>
 	            <td><span id ="sum3">0.00</span></td>
 	        </tr>
 	    </tbody>
 	</table>
-		<!--功能-->		
-		<button onclick="saveData()">保存荷载数据</button>	
-		<button onclick="loadData()">读取荷载数据</button>	
+		</div>
+
+		<div class="result-panel is-disabled" data-panel="stiffness">
+			<h3>支架结构部位名称及计算类型（计算刚度，标准组合）</h3>
+<table id="stiffness-table">
+			<thead>
+				<tr>
+					<th scope="col">计算刚度</th>
+					<th scope="col">组合项</th>
+					<th scope="col">结果</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr><td>满堂式支架</td><td>(1)+(2)+(10)</td><td><span id="stiff1">0.00</span></td></tr>
+				<tr><td>梁柱式支架</td><td>(1)+(2)+(10)</td><td><span id="stiff2">0.00</span></td></tr>
+				<tr><td>底模板、模板下纵横梁</td><td>(1)+(2)+(10)</td><td><span id="stiff3">0.00</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<div class="result-panel is-disabled" data-panel="stability">
+			<h3>计算工况（计算稳定性）</h3>
+<table id="stability-table">
+			<thead>
+				<tr>
+					<th scope="col">计算稳定性</th>
+					<th scope="col">组合项</th>
+					<th scope="col">结果</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr><td>模板安装完毕、梁体钢筋安装前</td><td>Ψ<sub>c</sub>x[(2)+(3)+(7)]</td><td><span id="stabillity">0.00</span></td></tr>
+				<tr><td>混凝土浇筑</td><td>γ<sub>G</sub>x[(1)+(2)]+γ<sub>Q</sub>xΨ<sub>c</sub>x[(3)+(4)+(5)+(7)+(8)+(10)]</td><td><span id="stabillity1">0.00</span></td></tr>
+				<tr><td>梁体预应力张拉前拆除侧模时</td><td>γ<sub>G</sub>x[(1)+(2)]+γ<sub>Q</sub>xΨ<sub>c</sub>x[(3)+(4)+(5)+(7)+(8)+(10)]</td><td><span id="stabillity2">0.00</span></td></tr>
+				<tr><td>梁体预应力张拉后</td><td>γ<sub>G</sub>x[(1)+(2)]+γ<sub>Q</sub>xΨ<sub>c</sub>x[(3)+(4)+(5)+(7)+(8)+(10)]</td><td><span id="stabillity3">0.00</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<p class="hint">刚度按标准组合计算，分项系数取 1.0,仅计恒载(1)+(2)+(10);如需计入其他荷载，请按工程采用的现行规程另行组合。</p>
+		<p class="hint">分项系数默认按现行 GB 50068-2018 / JT/T 1516-2024 取恒载 1.3、活载 1.5;若按 TB 10110-2011 原配套(GB 50068-2001)取值，可改为 1.2 / 1.4。伴随可变荷载的组合系数 ψc 应按规范取值，不全为 1.0。</p>
+		<p class="hint">三种强度工况共用同一套标准值；“计算满堂式支架”与“计算底模板、模板下纵横梁”当前选择相同荷载项，因此结果相同。若需按构件分别取活荷载标准值，应分别输入后再计算。</p>
+		<button id="save-btn" type="button">保存荷载数据</button>
+		<button id="load-btn" type="button">读取荷载数据</button>
 	</div>
 	
 	<div class="footer">
 		
 	</div>
 	<script>
-		function calculateRow(inputElement) {
-			const row = inputElement.parentElement.parentElement;
-			const cells = row.cells;        
-			// 获取第3、4、5列的值
-			const num1 = parseFloat(cells[2].querySelector('input').value) || 0;
-			const num2 = parseFloat(cells[3].querySelector('input').value) || 0;
-			const num3 = parseFloat(cells[4].querySelector('input').value) || 0;        
-			// 计算结果并显示在第6列
-			const result = num1 * num2 * num3;
-			cells[5].querySelector('span').textContent = result.toFixed(2);
-			<!--更新汇总表-->
-			updateSummaryTable();
-		}
-		// 初始化计算所有行的结果
-		document.querySelectorAll('#calcTable tbody tr').forEach(row => {
-			calculateRow(row.querySelector('input'));});		
-		function updateSummaryTable() {
-		        const rows = document.querySelectorAll('#calcTable tbody tr');
-		        let sum1 = 0;
-		        let sum2 = 0;
-				let sum3 = 0;
-		        // 计算累计值1（第1~5 , 10行的最后一列）
-		        [0,1,2,3,4,9].forEach(index => {
-		            const cell = rows[index].cells[5].querySelector('span');
-		            sum1 += parseFloat(cell.textContent) || 0;
-		        });
-		
-		        // 计算累计值2（第1,2, 3, 7, 8, 10行的最后一列）
-		        [0,1,2,6,7,9].forEach(index => {
-		            const cell = rows[index].cells[5].querySelector('span');
-		            sum2 += parseFloat(cell.textContent) || 0;
-		        });
-				// 计算累计值3（第1~5 , 10行的最后一列）
-				[0,1,2,3,4,9].forEach(index => {
-		            if (rows[index]) { // 确保索引存在
-		                const cell = rows[index].cells[5].querySelector('span');
-		                sum3 += parseFloat(cell.textContent) || 0;}
-		        });		
-		        // 更新汇总表中的值
-		        document.getElementById('sum1').textContent = sum1.toFixed(2);
-		        document.getElementById('sum2').textContent = sum2.toFixed(2);
-				document.getElementById('sum3').textContent = sum3.toFixed(2);				
-		    }		
-		function saveData() {
-			const data = [];
-			const rows = document.querySelectorAll('#calcTable tbody tr');
-			rows.forEach(row => {
-				const inputs = row.querySelectorAll('.numInput');
-				const values = Array.from(inputs).map(input => input.value);
-				const resultSpan = row.querySelector('.result');
-				values.push(resultSpan.textContent);
-				data.push(values);
-			});
-			localStorage.setItem('calcTableData', JSON.stringify(data));
-			alert('数据已保存！');
-		}
-		// 读取临时存储数据
-		function loadData() {
-			let savedData;
-try {
-    savedData = JSON.parse(localStorage.getItem('calcTableData'));
-} catch (e) {
-    alert('保存的数据格式有误，无法读取！');
-    return;
-}
-			if (savedData) {
-				const rows = document.querySelectorAll('#calcTable tbody tr');
-				rows.forEach((row, index) => {
-					const inputs = row.querySelectorAll('.numInput');
-					const resultSpan = row.querySelector('.result');
-					if (savedData[index]) {
-						inputs.forEach((input, i) => {
-							input.value = savedData[index][i];
-						});
-						resultSpan.textContent = savedData[index][inputs.length];
-					}
-				});
-				alert('数据已加载！');
-			} else {
-				alert('没有找到保存的数据！');
-			}
-		}
-		
-	</script>
+(function () {
+    'use strict';
+    const calcTable = document.getElementById('calcTable');
+    const STORAGE_KEY = 'calcTableData';
+    const MODE_NAMES = ['strength', 'stiffness', 'stability'];
+    const MODE_HINTS = {
+        strength: '当前按计算强度：组合值 = 标准值 × 分项系数，强度汇总不计入组合系数；刚度、稳定性表已停用并置灰。',
+        stiffness: '当前按计算刚度（标准组合）：组合值 = 标准值，分项系数与组合系数不参与；强度、稳定性表已停用并置灰。',
+        stability: '当前按计算稳定性：第1行按 Ψc×[(2)+(3)+(7)] 只计组合系数；其余3行恒载(1)(2)只乘分项系数，活载乘分项系数×组合系数；强度、刚度表已停用并置灰。'
+    };
+    const STRENGTH_SETS = {
+        sum1: [0, 1, 2, 3, 4, 9],
+        sum2: [0, 1, 2, 6, 7, 9],
+        sum3: [0, 1, 2, 3, 4, 9]
+    };
+    const STIFFNESS_SETS = {
+        stiff1: [0, 1, 9],
+        stiff2: [0, 1, 9],
+        stiff3: [0, 1, 9]
+    };
+    const STABILITY = {
+        stabillity: [1, 2, 6]
+    };
+    const STABILITY_SETS = {
+        stabillity1: { permanent: [0, 1], variable: [2, 3, 4, 6, 7, 9] },
+        stabillity2: { permanent: [0, 1], variable: [2, 3, 4, 6, 7, 9] },
+        stabillity3: { permanent: [0, 1], variable: [2, 3, 4, 6, 7, 9] }
+    };
+
+    function readNumber(input) {
+        const value = parseFloat(input.value);
+        return Number.isFinite(value) && value >= 0 ? value : 0;
+    }
+    function getRows() {
+        return calcTable.querySelectorAll('tbody tr');
+    }
+    function rowInputs(row) {
+        return row.querySelectorAll('.numInput');
+    }
+    function rowCombination(row) {
+        const inputs = rowInputs(row);
+        return readNumber(inputs[0]) * readNumber(inputs[1]) * readNumber(inputs[2]);
+    }
+    function rowCombinationStrenth(row) {
+        const inputs = rowInputs(row);
+        return readNumber(inputs[0]) * readNumber(inputs[1]);
+    }
+    function rowStabilityStandard(row) {
+        const inputs = rowInputs(row);
+        return readNumber(inputs[0]) * readNumber(inputs[2]);
+    }
+    function rowStandard(row) {
+        return readNumber(rowInputs(row)[0]);
+    }
+    function calculateRow(row) {
+        let value;
+        if (activeMode === 'strength') {
+            value = rowCombinationStrenth(row);
+        } else if (activeMode === 'stiffness') {
+            value = rowStandard(row);
+        } else {
+            value = rowCombination(row);
+        }
+        row.cells[5].querySelector('.result').textContent = value.toFixed(2);
+    }
+    function sumRows(indices, getter) {
+        const rows = getRows();
+        return indices.reduce((total, index) => rows[index] ? total + getter(rows[index]) : total, 0);
+    }
+    function captureCoefficients() {
+        return Array.from(getRows(), row => {
+            const inputs = rowInputs(row);
+            return { partial: inputs[1].value, combo: inputs[2].value };
+        });
+    }
+    function cloneProfile(profile) {
+        return profile.map(item => ({ partial: item.partial, combo: item.combo }));
+    }
+    function normalizeProfile(profile) {
+        const fallback = captureCoefficients();
+        return fallback.map((item, index) => {
+            const saved = Array.isArray(profile) ? profile[index] : null;
+            return {
+                partial: saved && saved.partial !== undefined ? String(saved.partial) : item.partial,
+                combo: saved && saved.combo !== undefined ? String(saved.combo) : item.combo
+            };
+        });
+    }
+    function applyCoefficients(profile) {
+        getRows().forEach((row, index) => {
+            const inputs = rowInputs(row);
+            const item = profile[index] || {};
+            if (item.partial !== undefined) inputs[1].value = item.partial;
+            if (item.combo !== undefined) inputs[2].value = item.combo;
+        });
+    }
+
+    let activeMode = 'strength';
+    const defaultProfile = captureCoefficients();
+    const modeProfiles = {
+        strength: cloneProfile(defaultProfile),
+        stiffness: cloneProfile(defaultProfile),
+        stability: cloneProfile(defaultProfile)
+    };
+
+    function updateSummaryTable() {
+        getRows().forEach(calculateRow);
+        Object.keys(STRENGTH_SETS).forEach(id => {
+            document.getElementById(id).textContent = activeMode === 'strength'
+                ? sumRows(STRENGTH_SETS[id], rowCombinationStrenth).toFixed(2)
+                : '—';
+        });
+        Object.keys(STIFFNESS_SETS).forEach(id => {
+            document.getElementById(id).textContent = activeMode === 'stiffness'
+                ? sumRows(STIFFNESS_SETS[id], rowStandard).toFixed(2)
+                : '—';
+        });
+        Object.keys(STABILITY_SETS).forEach(id => {
+            if (activeMode !== 'stability') {
+                document.getElementById(id).textContent = '—';
+                return;
+            }
+            const sets = STABILITY_SETS[id];
+            const permanent = sumRows(sets.permanent, rowCombinationStrenth);
+            const variable = sumRows(sets.variable, rowCombination);
+            document.getElementById(id).textContent = (permanent + variable).toFixed(2);
+        });
+        Object.keys(STABILITY).forEach(id => {
+            document.getElementById(id).textContent = activeMode === 'stability'
+                ? sumRows(STABILITY[id], rowStabilityStandard).toFixed(2)
+                : '—';
+        });
+    }
+
+    function updateModeUI() {
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            const isActive = btn.dataset.mode === activeMode;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', String(isActive));
+        });
+        document.querySelectorAll('.result-panel').forEach(panel => {
+            const isActive = panel.dataset.panel === activeMode;
+            panel.classList.toggle('is-disabled', !isActive);
+            panel.setAttribute('aria-disabled', String(!isActive));
+        });
+        const hint = document.getElementById('mode-hint');
+        if (hint) hint.textContent = MODE_HINTS[activeMode];
+        getRows().forEach(row => {
+            const inputs = rowInputs(row);
+            inputs[1].disabled = activeMode === 'stiffness';
+            inputs[2].disabled = activeMode !== 'stability';
+        });
+    }
+
+    function switchMode(mode) {
+        if (!MODE_NAMES.includes(mode) || mode === activeMode) return;
+        modeProfiles[activeMode] = captureCoefficients();
+        activeMode = mode;
+        applyCoefficients(modeProfiles[activeMode]);
+        updateModeUI();
+        updateSummaryTable();
+    }
+
+    function saveData() {
+        modeProfiles[activeMode] = captureCoefficients();
+        const payload = {
+            version: 2,
+            activeMode,
+            standards: Array.from(getRows(), row => rowInputs(row)[0].value),
+            profiles: modeProfiles
+        };
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            alert('数据已保存！');
+        } catch (e) {
+            alert('保存失败：浏览器不允许写入本地存储。');
+        }
+    }
+
+    function loadData() {
+        let data;
+        try {
+            data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        } catch (e) {
+            alert('保存的数据格式有误，无法读取！');
+            return;
+        }
+        if (Array.isArray(data)) {
+            const rows = getRows();
+            rows.forEach((row, index) => {
+                const saved = Array.isArray(data[index]) ? data[index] : [];
+                if (saved[0] !== undefined) rowInputs(row)[0].value = saved[0];
+            });
+            const legacyProfile = rows.map((row, index) => {
+                const saved = Array.isArray(data[index]) ? data[index] : [];
+                const inputs = rowInputs(row);
+                return {
+                    partial: saved[1] !== undefined ? String(saved[1]) : inputs[1].value,
+                    combo: saved[2] !== undefined ? String(saved[2]) : inputs[2].value
+                };
+            });
+            MODE_NAMES.forEach(mode => {
+                modeProfiles[mode] = cloneProfile(legacyProfile);
+            });
+        } else if (data && data.version === 2 && Array.isArray(data.standards) && data.profiles) {
+            const rows = getRows();
+            data.standards.slice(0, rows.length).forEach((value, index) => {
+                if (typeof value === 'string' || typeof value === 'number') {
+                    rowInputs(rows[index])[0].value = value;
+                }
+            });
+            MODE_NAMES.forEach(mode => {
+                if (Array.isArray(data.profiles[mode])) {
+                    modeProfiles[mode] = normalizeProfile(data.profiles[mode]);
+                }
+            });
+            if (MODE_NAMES.includes(data.activeMode)) activeMode = data.activeMode;
+        } else {
+            alert('没有找到保存的数据！');
+            return;
+        }
+        applyCoefficients(modeProfiles[activeMode]);
+        updateModeUI();
+        updateSummaryTable();
+        alert('数据已加载，汇总结果已重新计算！');
+    }
+
+    calcTable.addEventListener('input', event => {
+        if (event.target.classList.contains('numInput')) updateSummaryTable();
+    });
+    document.getElementById('save-btn').addEventListener('click', saveData);
+    document.getElementById('load-btn').addEventListener('click', loadData);
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+    });
+    getRows().forEach(row => {
+        const name = row.cells[0].textContent.trim();
+        const labels = ['标准值', '分项系数', '组合系数'];
+        rowInputs(row).forEach((input, i) => input.setAttribute('aria-label', name + labels[i]));
+    });
+    updateModeUI();
+    updateSummaryTable();
+})();
+</script>
 
   <script src="./js/site-common.js"></script>
 	</body>
