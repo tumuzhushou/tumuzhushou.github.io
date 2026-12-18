@@ -1,5 +1,5 @@
 // 使用相对 scope 的路径，兼容 GitHub Pages 子目录部署
-const CACHE_NAME = 'tumuzhushou-cache-v3';
+const CACHE_NAME = 'tumuzhushou-cache-v5';
 const PRECACHE_URLS = [
     './',
     './index.html',
@@ -8,6 +8,8 @@ const PRECACHE_URLS = [
     './jubushouya_page.html',
     './hntceyali_page.html',
     './fenghezai_page.html',
+    './mantang_wind.html',
+    './js/mantang-wind.js',
     './css/main_styles.css',
     './css/first_styles.css',
     './css/second_styles.css',

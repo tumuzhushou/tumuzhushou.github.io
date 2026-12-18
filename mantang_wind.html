@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>满堂式模板支架风荷载计算</title>
+    <link rel="stylesheet" href="./css/first_styles.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="manifest" href="./manifest.webmanifest">
+</head>
+<body>
+<div class="header"><nav id="site-nav"></nav></div>
+
+<div class="container mantang-page">
+    <h1>满堂式模板支架风荷载计算</h1>
+    <p class="page-lead">依据 GB 50009-2012《建筑结构荷载规范》8.1.1、8.2.1、8.3.1、8.4.3～8.4.6，并结合 JGJ 130-2011 对临时支架的取值规定。四步填写，自动给出风荷载标准值 w<sub>k</sub>。</p>
+
+    <section class="calc-step">
+        <h2>1 基本参数</h2>
+        <div class="field-grid">
+            <div class="form-group">
+                <label for="w0">基本风压 w₀ (kN/m²)</label>
+                <input type="number" id="w0" value="0.30" min="0.3" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="height">支架高度 H (m)</label>
+                <input type="number" id="height" value="15" min="1" step="0.1">
+            </div>
+            <div class="form-group">
+                <label for="terrain">地面粗糙度类别</label>
+                <select id="terrain">
+                    <option value="A">A 近海、海岸、沙漠</option>
+                    <option value="B" selected>B 田野、乡镇、丘陵</option>
+                    <option value="C">C 密集建筑群市区</option>
+                    <option value="D">D 高楼密集市区</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="terrainFactor">地形修正系数 η（山区/远海）</label>
+                <input type="number" id="terrainFactor" value="1.00" min="0.75" max="1.5" step="0.01">
+            </div>
+        </div>
+        <p class="hint">临时支架按 JGJ 130-2011 第 4.2.5 条，w₀ 取 10 年重现期风压且不小于 0.30 kN/m²；一般支架不计风振，β<sub>z</sub>=1.0。</p>
+    </section>
+
+    <section class="calc-step">
+        <h2>2 风压高度变化系数 μ<sub>z</sub></h2>
+        <div class="result inline" id="box-muz">
+            按表 8.2.1 插值：<span id="out-muz"></span>
+        </div>
+        <p class="hint">η 用于山区地形修正（8.2.2）或远海海岛修正（8.2.3），平坦地面取 1.00。</p>
+    </section>
+
+    <section class="calc-step">
+        <h2>3 风振系数 β<sub>z</sub></h2>
+        <div class="form-group">
+            <label for="gustMode">计算方式</label>
+            <select id="gustMode">
+                <option value="1" selected>取 1.0（临时支架常用，JGJ 130-2011 4.2.5）</option>
+                <option value="calc">按 GB 50009-2012 8.4.3 计算（高耸架体）</option>
+            </select>
+        </div>
+        <div id="gust-detail" class="field-grid" hidden>
+            <div class="form-group">
+                <label for="width">迎风面宽度 B (m，B≤2H)</label>
+                <input type="number" id="width" value="20" min="1" step="0.1">
+            </div>
+            <div class="form-group">
+                <label for="f1">第 1 阶自振频率 f₁ (Hz)</label>
+                <input type="number" id="f1" value="2.0" min="0.01" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="damping">阻尼比 ζ₁</label>
+                <select id="damping">
+                    <option value="0.01" selected>0.01 钢结构</option>
+                    <option value="0.02">0.02 有填充墙钢结构</option>
+                    <option value="0.05">0.05 混凝土及砌体</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="modeShape">振型系数 φ₁(z)</label>
+                <input type="number" id="modeShape" value="1.0" min="0.01" step="0.01">
+            </div>
+        </div>
+        <div class="result inline" id="box-beta">
+            β<sub>z</sub> = <span id="out-beta"></span><span id="beta-extra"></span>
+        </div>
+    </section>
+
+    <section class="calc-step">
+        <h2>4 风荷载体型系数 μ<sub>s</sub></h2>
+        <div class="form-group">
+            <label for="shieldMode">架体状态</label>
+            <select id="shieldMode">
+                <option value="net" selected>悬挂密目式安全网</option>
+                <option value="open">无遮拦敞开式（按桁架计算）</option>
+            </select>
+        </div>
+
+        <div id="net-fields" class="field-grid">
+            <div class="form-group">
+                <label for="netPhi">密目网挡风系数 φ₀</label>
+                <input type="number" id="netPhi" value="0.80" min="0.1" max="1" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="netCoef">体型系数 μ<sub>s</sub>（背靠情况）</label>
+                <select id="netCoef">
+                    <option value="1.3" selected>1.3 背靠敞开/框架/开洞墙</option>
+                    <option value="1.0">1.0 背靠全封闭墙</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="open-fields" class="field-grid" hidden>
+            <div class="form-group">
+                <label for="poleSpan">立杆纵距 lₐ (mm)</label>
+                <input type="number" id="poleSpan" value="1200" min="100" step="10">
+            </div>
+            <div class="form-group">
+                <label for="stepHeight">步距 h (mm)</label>
+                <input type="number" id="stepHeight" value="1500" min="100" step="10">
+            </div>
+            <div class="form-group">
+                <label for="poleDia">立杆/水平杆外径 d (mm)</label>
+                <input type="number" id="poleDia" value="48" min="1" step="1">
+            </div>
+            <div class="form-group">
+                <label for="braceLength">剪刀撑每平方米长度 (m/m²)</label>
+                <input type="number" id="braceLength" value="0.325" min="0" step="0.005">
+            </div>
+            <div class="form-group">
+                <label for="rows">顺风向桁架榀数 n</label>
+                <input type="number" id="rows" value="8" min="1" step="1">
+            </div>
+            <div class="form-group">
+                <label for="rowSpacing">桁架榀间距 b (mm)</label>
+                <input type="number" id="rowSpacing" value="1200" min="100" step="10">
+            </div>
+            <div class="form-group">
+                <label for="memberCoef">杆件体型系数 μ<sub>s</sub>′</label>
+                <select id="memberCoef">
+                    <option value="1.2" selected>1.2 圆钢管（表 8.3.1 第37项 b）</option>
+                    <option value="1.3">1.3 方钢管/型钢（第32项）</option>
+                </select>
+            </div>
+        </div>
+        <div class="result inline" id="box-shape">
+            μ<sub>s</sub> = <span id="out-shape"></span><span id="shape-extra"></span>
+        </div>
+        <p class="hint" id="shape-hint">密目网全封闭时 μ<sub>s</sub>=1.3φ₀，超过 1.0 时按 JGJ 130-2011 取 1.0。</p>
+    </section>
+
+    <section class="calc-final">
+        <h2>计算结果</h2>
+        <div class="formula">w<sub>k</sub> = β<sub>z</sub> · μ<sub>s</sub> · μ<sub>z</sub> · w₀ <span class="formula-note">（GB 50009-2012 式 8.1.1-1）</span></div>
+        <div class="final-value"><span id="out-wk">—</span> <small>kN/m²</small></div>
+        <div class="factor-summary" id="factor-summary"></div>
+        <p class="disclaimer">本结果依据所列规范公式计算，仅供方案估算参考。工程应用须结合项目所在地现行规程、专项施工方案及注册结构工程师复核。</p>
+    </section>
+</div>
+
+<script src="./js/mantang-wind.js"></script>
+<script src="./js/site-common.js"></script>
+<script>
+(function () {
+    const W = window.MantangWind;
+    const $ = id => document.getElementById(id);
+    const num = id => parseFloat($(id).value);
+    const fmt = (v, n) => Number(v).toFixed(n === undefined ? 3 : n);
+
+    function showResult() {
+        const w0 = num('w0');
+        const height = num('height');
+        const terrain = $('terrain').value;
+        const tf = num('terrainFactor');
+        if (!(w0 > 0) || !(height > 0) || !(tf > 0)) return;
+
+        const muz = W.getMuz(height, terrain);
+        $('out-muz').textContent = fmt(muz) + '（' + terrain + ' 类，H=' + fmt(height, 1) + 'm）';
+
+        let beta = 1, betaExtra = '';
+        if ($('gustMode').value === 'calc') {
+            const g = W.gustFactor({
+                height: height,
+                width: num('width'),
+                terrain: terrain,
+                f1: num('f1'),
+                damping: num('damping'),
+                modeShape: num('modeShape'),
+                w0: w0
+            });
+            beta = g.beta;
+            betaExtra = '（R=' + fmt(g.R) + '，B<sub>z</sub>=' + fmt(g.Bz) + '）';
+        }
+        $('out-beta').textContent = fmt(beta);
+        $('beta-extra').innerHTML = betaExtra;
+
+        let shape;
+        let shapeExtra = '';
+        if ($('shieldMode').value === 'net') {
+            const raw = num('netCoef') * num('netPhi');
+            shape = Math.min(raw, 1.0);
+            shapeExtra = '（计算值 ' + fmt(raw) + '，按上限 1.000 取值）';
+        } else {
+            const la = num('poleSpan') / 1000, h = num('stepHeight') / 1000, d = num('poleDia') / 1000;
+            const brace = num('braceLength'), rows = num('rows'), b = num('rowSpacing') / 1000;
+            // JGJ 130-2011 附录：φ = 1.2(la+h+0.325·la·h)d/(la·h)，长度统一用 m
+            const phi = (1.2 * (la + h + brace * la * h) * d) / (la * h);
+            const ratio = b / h;
+            if (phi >= 1) {
+                $('out-shape').textContent = '—';
+                $('shape-extra').textContent = '（挡风系数异常，请检查架体参数）';
+                $('out-wk').textContent = '—';
+                return;
+            }
+            const s = W.getShapeCoefficient(phi, ratio, rows, num('memberCoef'));
+            shape = s.ustw;
+            shapeExtra = '（φ=' + fmt(phi) + '，η=' + fmt(s.eta) + '，n=' + rows + '）';
+        }
+        $('out-shape').textContent = fmt(shape);
+        $('shape-extra').innerHTML = shapeExtra;
+
+        const wk = W.windPressure(beta, shape, muz, w0, tf);
+        $('out-wk').textContent = fmt(wk);
+        $('factor-summary').innerHTML =
+            '<span>β<sub>z</sub>=<b>' + fmt(beta) + '</b></span>' +
+            '<span>μ<sub>s</sub>=<b>' + fmt(shape) + '</b></span>' +
+            '<span>μ<sub>z</sub>=<b>' + fmt(muz) + '</b></span>' +
+            '<span>η=<b>' + fmt(tf) + '</b></span>' +
+            '<span>w₀=<b>' + fmt(w0, 2) + '</b></span>';
+    }
+
+    function toggle(selectId, targetId, value) {
+        $(targetId).hidden = $(selectId).value !== value;
+    }
+
+    $('gustMode').addEventListener('change', () => {
+        toggle('gustMode', 'gust-detail', 'calc');
+        showResult();
+    });
+    $('shieldMode').addEventListener('change', () => {
+        const open = $('shieldMode').value === 'open';
+        $('net-fields').hidden = open;
+        $('open-fields').hidden = !open;
+        $('shape-hint').textContent = open
+            ? '敞开式按空间桁架计算：φ 取 JGJ 130-2011 附录含节点增大系数，η 查 GB 50009-2012 表 8.3.1 第 33 项。'
+            : '密目网全封闭时 μs=1.3φ₀，超过 1.0 时按 JGJ 130-2011 取 1.0。';
+        showResult();
+    });
+    document.querySelectorAll('.mantang-page input, .mantang-page select').forEach(el => {
+        el.addEventListener('input', showResult);
+        el.addEventListener('change', showResult);
+    });
+    showResult();
+})();
+</script>
+</body>
+</html>

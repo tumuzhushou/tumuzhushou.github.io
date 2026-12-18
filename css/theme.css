@@ -345,3 +345,29 @@ footer {
     .container { padding: 1rem; }
     .contan_second { margin: 0.75rem; padding: 1rem; }
 }
+
+/* ---------- 满堂式模板支架计算页 ---------- */
+.mantang-page { display: block; max-width: 960px; }
+.mantang-page > h1 { margin-top: 0; }
+.page-lead { color: var(--ink-soft); margin-bottom: 1.5rem; }
+.calc-step { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.5rem; }
+.calc-step h2 { margin-top: 0; }
+.field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem 1.25rem; }
+.hint { color: var(--ink-muted); font-size: 0.85rem; background: var(--canvas); padding: 0.6rem 0.8rem; border-radius: 8px; }
+.result.inline { margin: 0.75rem 0 0; }
+.calc-final { margin-top: 2rem; padding: 1.5rem; border-radius: var(--radius); background: linear-gradient(135deg, #eff6ff, #e0e7ff); border: 1px solid #c7d2fe; }
+.calc-final h2 { margin-top: 0; }
+.formula { font-size: 1.1rem; color: #1e3a8a; font-weight: 600; }
+.formula-note { font-size: 0.8rem; color: var(--ink-muted); font-weight: 400; }
+.final-value { font-size: 2.6rem; font-weight: 700; color: var(--brand-dark); margin: 0.5rem 0; }
+.final-value small { font-size: 1rem; font-weight: 500; color: var(--ink-soft); }
+.factor-summary { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.9rem; color: var(--ink-soft); margin: 0.75rem 0; }
+.factor-summary b { color: #1e3a8a; }
+.disclaimer { font-size: 0.8rem; color: #6b7280; margin: 1rem 0 0; }
+.deprecated-notice { margin: 1rem auto; padding: 0.75rem 1rem; border: 1px solid #fcd34d; border-left: 4px solid #f59e0b; border-radius: var(--radius-sm); background: #fffbeb; color: #92400e; font-size: 0.9rem; }
+.deprecated-notice a { color: #b45309; font-weight: 600; }
+
+@media (max-width: 600px) {
+    .mantang-page { padding: 1rem; }
+    .final-value { font-size: 2rem; }
+}

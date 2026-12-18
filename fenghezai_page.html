@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>模板支架风荷载计算</title>
+    <title>模板支架风荷载计算（旧实现、已弃用）</title>
 	<link rel="stylesheet" href="./css/first_styles.css">
     <link rel="stylesheet" href="./css/theme.css">
 	<!-- 引入 MathJax -->
@@ -13,6 +13,9 @@
 <body>
 	<div class="header">
 		<nav id="site-nav"></nav>
+	</div>
+	<div class="deprecated-notice">
+		<strong>旧实现、已弃用：</strong>请改用 <a href="./mantang_wind.html">满堂式模板支架风荷载计算</a>。本页面仅作历史参考。
 	</div>
 	<div class="container container-workbench">		
 		<div class="left-section">
@@ -209,7 +212,7 @@
 			</div>			
 			<h3>5、计算桁架的体型系数</h3>						
 			<button type="button" onclick="calculate_dangfengxishu()">计算整体桁架的体型系数μ<sub>stw</sub></button>
-			<h2>五、风荷载体型标准值计算</h2>
+			<h2>五、风荷载标准值计算</h2>
 			<h3>综合上述各步骤计算结果，计算支撑结构风荷载标准值。</h3>
 			<h4>此结果为支撑结构中非悬挂密目网的桁架部分所承受的风荷载，应用时用桁架面积乘风荷载标准值。</h4>				
 			<h4>支撑结构中的其他杆件，如钢管立柱，其风荷载体型系数另做计算。</h4>

@@ -5,7 +5,7 @@
         { href: 'zuhetable_page.html', text: '模板支架施工荷载组合计算小程序' },
         { href: 'jubushouya_page.html', text: '支架立柱下混凝土构件局部受压承载力计算' },
         { href: 'hntceyali_page.html', text: '新浇筑混凝土侧压力计算' },
-        { href: 'fenghezai_page.html', text: '模板支架风荷载计算' },
+        { href: 'mantang_wind.html', text: '满堂式模板支架风荷载计算' },
         { href: 'about.html', text: '关于作者' }
     ];
 

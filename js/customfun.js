@@ -223,7 +223,7 @@ function CalcWindowtobetaZ() {
       // 打开子窗口（弹窗），可以指定大小
       const childWindow = window.open(
         'fengzhenxishu_sigalwin.html',         // 原子窗口页面（fengzhenxishu.html）
-        '计算风振系数',  // 窗口名称（可自定义）
+        '风振系数计算窗口（旧实现、已弃用）',  // 窗口名称（可自定义）
         'width=500,height=400,scrollbars=yes,resizable=yes' // 窗口参数
       );
 
